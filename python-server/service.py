@@ -52,6 +52,12 @@ def service_get_level():
         if roomType == 1:
             secretRoomIndex = ind
     
+    progress = service_get_progress()
+    secret = secretPresets[random.randint(0, len(secretPresets)-1)]
+    if len(progress) < 4:
+        while secret["index"] in progress:
+            secret = secretPresets[random.randint(0, len(secretPresets)-1)]
+
     rooms = []
     room = None
     item = None
@@ -85,12 +91,29 @@ def service_get_level():
         else:
             roomObj["isBoss"] = False
 
+        if (i == secretRoomIndex and len(progress) < 4):
+            roomObj["secret"] = secret
+        else:
+            roomObj["secret"] = None
+
         if preset[i] == 0:
             rooms.append(None)
         else:
             rooms.append(roomObj)
 
     return rooms
+
+def service_get_secrets():
+    return secretPresets
+
+def service_delete_progress():
+    empty = []
+    with open(".data/items.json", "w") as file:
+        json.dump(empty, file)
+    with open(".data/progress.json", "w") as file:
+        json.dump(empty, file)
+
+    return True
 
 enemyChance = 66
 itemChance = 85
@@ -179,4 +202,39 @@ itemPresets = [
     {"name": "Eraser", "damage": 2, "health": 12},
     {"name": "Ruler", "damage": 5, "health": 5},
     {"name": "Colored Marker", "damage": 7, "health": 5}
+]
+
+secretPresets = [
+    {
+        "index": 0,
+        "name": "mirror",
+        "description": "You find a mirror on the wall next to you. Walking over to see the image, you notice that the reflection is fuzzy, distorted. Is this even you? There is no way to tell. You turn around and leave the room.",
+        "answer1": "I saw myself clearly",
+        "answer2": "I couldn't make anything out, other than the silhouette",
+        "correctAnswerIndex": 1
+    },
+    {
+        "index": 1,
+        "name": "rain",
+        "description": "As you decide to leave the room, you hear a sound. It's raining. You hear the raindrops fall. You come up to the window and look outside. Paradoxically, the individual raindrops are frozen in time. Perplexed by this curious phenomenon, you turn around and leave the room.",
+        "answer1": "It was raining. Only the raindrops didn't move at all",
+        "answer2": "The heavy rain seemed like any other rain I ever saw",
+        "correctAnswerIndex": 0
+    },
+    {
+        "index": 2,
+        "name": "light",
+        "description": "You look at a bland, empty wall on the opposite side of the room. In the middle of it - a light switch. You go over and flip it. It has no effect: this dim room remains lightless. Upon further inspection, the wires leading from the switch to the light bulb on the ceiling look intact. And yet, all other attempts to flip the switch don't yield any results. You turn around and leave the room.",
+        "answer1": "A bright light turned on, I was momentarily blinded. It was unbearable, I immediately turned the switch off",
+        "answer2": "The switch looked fine, but didn't work at all, no matter how much I flipped it",
+        "correctAnswerIndex": 1
+    },
+    {
+        "index": 3,
+        "name": "scissors",
+        "description": "You go over to a table in the middle of the room. There is an open pair of scissors, as if somebody recently used them. The sharp edge of the blade gleams, hypnotically attracting your hand to it. You run your finger across the blade. A sharp pain stings you skin. You look at your finger - it's completely fine - no wound or blood. No pain. Relieved that the mysterious scissors didn't hurt, you turn around and leave the room.",
+        "answer1": "I ran my finger across the scissor blade, but my skin was completely fine",
+        "answer2": "I hurt myself by touching the blade. It still aches a little",
+        "correctAnswerIndex": 0
+    }
 ]
