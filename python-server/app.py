@@ -31,7 +31,7 @@ def secrets():
 def delete():
     return delete_progress()
 
-@app.route('/static/<path:filename')
+@app.route('/static/<path:filename>')
 def serve_static(filename):
     return send_from_directory('static', filename)
 
