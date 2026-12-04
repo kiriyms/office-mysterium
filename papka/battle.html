@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Battle</title>
+    <link href="style.css" rel="stylesheet">
+    <script src="battle.js" defer></script>
+</head>
+<body>
+    <div id="battle-screen">
+        <header id="battle-header">
+            <h1 id="battle-title"></h1>
+            <div id="battle-type" class="battle-type"></div>
+        </header>
+
+
+        <section id="arena">
+
+            <div id="player-side" class="combatant">
+                <div id="player-name" class="combatant-name"></div>
+                <div id="player-sprite" class="sprite">
+                    <img id="player-image" src="" alt="Player">
+                </div>
+                <div id="player-hp-bar" class="hp-bar">
+                    <div id="player-hp-fill" class="hp-fill"></div>
+                </div>
+                <div id="player-hp-text" class="hp-text"></div>
+            </div>
+
+            <div id="arena-center">
+                <div id="battle-effect"></div>
+            </div>
+
+            <div id="enemy-side" class="combatant">
+                <div id="enemy-name" class="combatant-name"></div>
+                <div id="enemy-sprite" class="sprite">
+                    <img id="enemy-image" src="" alt="Enemy">
+                </div>
+                <div id="enemy-hp-bar" class="hp-bar">
+                    <div id="enemy-hp-fill" class="hp-fill"></div>
+                </div>
+                <div id="enemy-hp-text" class="hp-text"></div>
+            </div>
+
+        </section>
+
+        <section id="minigame">
+            <div id="minigame-game"></div>
+        </section>
+
+        <section id="battle-log">
+            <div id="battle-log-log"></div>
+        </section>
+
+        <div id="battle-result" hidden>
+            <h2 id="result-title"></h2>
+            <p id="result-text"></p>
+            <button id="continue-btn"></button>
+        </div>
+
+    </div>
+</body>
+</html>
