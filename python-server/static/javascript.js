@@ -29,6 +29,7 @@ const battleResult = document.getElementById("battle-result");
 const resultTitle = document.getElementById("result-title");
 const resultText = document.getElementById("result-text");
 const continueButton = document.getElementById("continue-btn");
+const enemyImage = document.getElementById("enemy-image");
 
 const statsText = document.createElement("p");
 statsText.id = "player-stats";
@@ -200,6 +201,9 @@ function showMap() {
     showPage("map-page");
     statsText.textContent = `Health: ${run.health} | Damage: ${run.damage} | Secrets: ${run.secrets.length} / ${SECRETS_NEEDED}`;
     mapBox.innerHTML = "";
+
+    const roomTiles = new Array(run.rooms.length).fill(null);
+
     for (let i = 0; i < run.rooms.length; i++) {
         const room = run.rooms[i];
         if (room === null) {
@@ -207,7 +211,9 @@ function showMap() {
             empty.className = "empty";
             continue;
         }
+
         const tile = addElement(mapBox, "button", roomLabel(i));
+        roomTiles[i] = tile;
         tile.className = "room";
         if (i === run.position) {
             tile.classList.add("current");
@@ -218,8 +224,41 @@ function showMap() {
         tile.disabled = !isNeighbour(run.position, i);
         tile.addEventListener("click", () => enterRoom(i));
     }
+    drawRoomConnections(roomTiles);
 }
 
+function drawRoomConnections(tiles) {
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.classList.add("room-connections");
+
+    const mapRect = mapBox.getBoundingClientRect();
+    svg.setAttribute("viewBox", `0 0 ${mapBox.clientWidth} ${mapBox.clientHeight}`);
+
+    for (let i = 0; i < tiles.length; i++) {
+        if (!tiles[i]) continue;
+
+        const neighbors = [];
+        if (i % 4 !== 3) neighbors.push(i + 1);
+        if (i + 4 < tiles.length) neighbors.push(i + 4);
+
+        for (const neighborIndex of neighbors) {
+            if (!tiles[neighborIndex]) continue;
+
+            const first = tiles[i].getBoundingClientRect();
+            const second = tiles[neighborIndex].getBoundingClientRect();
+
+            const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+            line.setAttribute("x1", first.left + first.width / 2 - mapRect.left);
+            line.setAttribute("y1", first.top + first.height / 2 - mapRect.top);
+            line.setAttribute("x2", second.left + second.width / 2 - mapRect.left);
+            line.setAttribute("y2", second.top + second.height / 2 - mapRect.top);
+            line.setAttribute("stroke", "orange");
+            line.setAttribute("stroke-width", "6");
+            svg.append(line)
+        }
+    }
+    mapBox.prepend(svg);
+}
 function roomLabel(index) {
     const room = run.rooms[index];
     if (index === run.position) {
@@ -291,6 +330,8 @@ function showBattle(room, item) {
     }
     addElement(battleLog, "p", enemy.description);
     setTimeout(() => finishBattle(room), 1000);
+    enemyImage.src = enemy.img;
+    enemyImage.alt = enemy.name;
 }
 
 function finishBattle(room) {

@@ -175,19 +175,22 @@ enemyPresets = [
         "name": "Scanner",
         "description": "The screeching sound of the Scanner grows louder as you walk around the room. As you see the large silhouette emerging from the shadowed parts of the room, you notice a full set of monstrous teeth peeking from the document cover. The Scanner's maw opens, and the beast lunges at you!",
         "health": 4,
-        "damage": 91
+        "damage": 91,
+        "img":"/static/assets/enemies/scanner.png"
     },
     {
         "name": "Printer",
         "description": "Thumping, slow and heavy footsteps can be heard behind you. As you turn around, you see a sentient Printer moving towards you, spitting crumbled papers left and right, all over the room. It's oversized, crustacean-like claws click rapidly, reaching out to you!",
         "health": 5,
-        "damage": 85
+        "damage": 85,
+        "img": "/static/assets/enemies/printer.png"
     },
     {
         "name": "Refrigerator",
         "description": "A menacing humm can be heard from the opposite side of the room. Focusing your sight and the shadowy box, you see that it slowly rises up. After standing upright, it starts hovering towards you. You recognize the hostile object as a heavy Refrigerator, that apparently wants to squish you!",
         "health": 6,
-        "damage": 80
+        "damage": 80,
+        "img": "/static/assets/enemies/fridge.png"
     }
 ]
 
