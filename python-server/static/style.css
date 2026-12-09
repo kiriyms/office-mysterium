@@ -1,0 +1,225 @@
+html, body {
+    background-color: rgb(43, 0, 63);
+    color: white;
+    margin: 0;
+    padding: 0;
+}
+
+button {
+    background-color: rgb(43, 0, 63);
+    color: white;
+}
+p {
+	margin: auto;
+	padding-bottom: 1rem;
+	/* padding-top: 0.5rem; */
+	width: 50vw;
+	text-align: center;
+	font-size: 1.5rem;
+}
+header {
+    font-size: 2.5rem;
+    text-align: center;
+    font-family: cursive;
+    margin-top: 0;
+}
+
+#game_name{
+    margin-top: 20vh;
+    font-size: 8rem;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    padding: 1rem 24px;
+    gap: 4rem;
+}
+.button {
+    justify-content: center;
+    gap: 10px;
+    height: 5rem;
+    border: 0.15rem solid white;
+    width: 10rem;
+    font-size: xx-large;
+    border-radius: 0.75em;
+    font-family: cursive;
+    /*background-color: white;
+    color: black;*/
+}
+
+#map {
+    position: relative;
+    justify-content: center;
+    gap: 1rem;
+	display: grid;
+	grid-template-columns: repeat(4, 10rem);
+    margin-bottom: 2rem;
+    margin-right: 20rem;
+    margin-left: 20rem;
+}
+
+.room-connections {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.empty {
+    border: 1px solid white;
+    background-image: url(https://media.tenor.com/jeYb8iK3YfsAAAAi/skull-skullgif.gif);
+    border-radius: 1rem;
+    background-position: center;
+    background-position-y: -100px;
+    opacity: 0.2;
+}
+
+.room:disabled {
+    opacity: 1;
+    color: white;
+    background-color: rgb(43, 0, 63);
+}
+
+.room.current {
+	background-color: white;
+	border: 2px solid orange;
+    color: black;
+    font-family: cursive;
+    font-size: 2rem
+    
+}
+.room {
+    color: rgb(43, 0, 63);
+    background-color: white;
+    aspect-ratio: 2/1;
+    font-size: 1.5rem;
+    border-radius: 1rem;
+    position: relative;
+    z-index: 1;
+}
+
+/*
+.grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+}*/
+
+#back-to-map-btn {
+    justify-content: center;
+    gap: 10px;
+    height: 5rem;
+    border: 0.15rem solid rgb(255, 153, 0);
+    width: 10rem;
+    font-size: xx-large;
+    border-radius: 0.75em;
+    font-family: cursive;
+}
+
+#continue-btn {
+    height: 5rem;
+    border: 0.15rem solid rgb(255, 153, 0);
+    width: 10rem;
+    font-size: xx-large;
+    border-radius: 0.75em;
+    font-family: cursive;
+}
+#battle-screen {
+    width: 100%;
+    min-height: 100vh;
+    background-color: white;
+    color: black;
+    margin-top:0;
+    padding-top:0;
+    border-radius: 1rem;
+}
+
+#arena {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(2rem, auto) minmax(0, 1fr);
+    align-items: center;
+    gap: 2rem;
+    margin:auto;
+    text-align: center;
+    /*justify-content: center;
+    display: grid;*/
+    font-size: 1.2rem;
+    padding: 1rem;
+}
+
+.combatant {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.sprite {
+    width: clamp(100px, 20vw, 220px);
+    height: clamp(100px, 20vw, 220px);
+    object-fit: contain;
+}
+
+.sprite img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+h1 {
+    margin: auto;
+}
+h2 {
+	text-align: center;
+	font-family: cursive;
+	font-size: 3rem;
+	margin: 1rem;
+}
+
+#secret-actions {
+    display: flex;
+    justify-content: center;
+    padding: 1rem 24px;
+    gap: 4rem;
+}
+
+.answer-btn {
+    justify-content: center;
+    gap: 10px;
+    height: 5rem;
+    border: 0.15rem solid rgb(255, 153, 0);
+    width: 100%;
+    font-size: 1rem;
+    border-radius: 0.75em;
+    font-family: cursive;
+}
+
+#secret-image {
+	display: block;
+	margin: auto;
+	border-radius: 8px;
+	width: 30vw;
+	height: auto;
+	margin-bottom: 3vh;
+	border: 3px solid;
+	border-radius: 1rem;
+}
+
+#secret-page {
+    /*background-image: url(/static/assets/Shrek_Profile.webp);*/
+    background-image: url(https://media.tenor.com/jeYb8iK3YfsAAAAi/skull-skullgif.gif);
+    border-radius: 1rem;
+}
+
+#battle-result {
+    display: grid;
+    align-content: center;
+    justify-items: center;
+}
+
+#secret-text, #secret-header {
+    background-color: rgb(43, 0, 63);
+    border-radius: 1rem;
+}
