@@ -72,6 +72,7 @@ However, you can also run the app locally, following these steps:
 4. Run the main file `app.py`
 
    4.1 Windows: `python.exe .\app.py`.
+
    4.2 Unix: `python app.py`.
 
 5. Go to `127.0.0.1:3000` in your browser.
