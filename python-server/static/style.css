@@ -224,7 +224,7 @@ h2 {
     inset: 0;
     z-index: -1;
     background: url(/static/assets/duck.gif);
-    opacity: 0.5;
+    opacity: 0.1;
     pointer-events: none;
 }
 
@@ -236,5 +236,16 @@ h2 {
 
 #secret-text, #secret-header {
     background-color: rgb(43, 0, 63);
+    border-radius: 1rem;
+}
+
+#menu-image {
+    display: block;
+    margin: auto;
+    border-radius: 8px;
+    width: 30vw;
+    height: auto;
+    margin-bottom: 3vh;
+    /*border: 3px solid;*/
     border-radius: 1rem;
 }
