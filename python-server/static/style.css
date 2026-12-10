@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Edu+NSW+ACT+Cursive:wght@400..700&display=swap');
+
 html, body {
     background-color: rgb(43, 0, 63);
     color: white;
@@ -20,7 +22,7 @@ p {
 header {
     font-size: 2.5rem;
     text-align: center;
-    font-family: cursive;
+    font-family:"Edu NSW ACT Cursive", cursive;
     margin-top: 0;
 }
 
@@ -219,6 +221,7 @@ h2 {
 }
 
 #secret-text {
+    padding: 2rem;
     clip-path: inset(0 100% 0 0);
     animation: typing 3s steps(60, end) forwards;
 }
@@ -259,4 +262,34 @@ h2 {
     margin-bottom: 3vh;
     /*border: 3px solid;*/
     border-radius: 1rem;
+}
+
+#items-footer {
+    display: flex;
+    justify-content: center;
+    padding: 1rem 24px;
+    gap: 4rem;
+}
+
+#back-btn, #delete-btn {
+    justify-content: center;
+    gap: 10px;
+    height: 5rem;
+    border: 0.15rem solid rgb(255, 153, 0);
+    width: 10rem;
+    font-size: 1.5rem;
+    border-radius: 0.75em;
+    font-family: cursive;
+}
+
+#items-section {
+    text-align: center;
+    margin: 1rem;
+}
+
+#secrets-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
 }
