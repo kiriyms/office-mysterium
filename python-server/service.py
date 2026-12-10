@@ -9,7 +9,9 @@ def service_get_items():
             data = json.load(file)
             player_items = data
     except:
-        pass
+        data = []
+        with open(".data/items.json", "w") as file:
+            json.dump(data, file)
 
     return player_items
 
@@ -20,24 +22,32 @@ def service_get_progress():
             data = json.load(file)
             secrets_found = data
     except:
-        pass
+        data = []
+        with open(".data/progress.json", "w") as file:
+            json.dump(data, file)
 
     return secrets_found
 
 def service_save_item(item):
     items = service_get_items()
     items.append(item)
-    with open(".data/items.json", "w") as file:
-        json.dump(items, file)
-    
+    try:
+        with open(".data/items.json", "w") as file:
+            json.dump(items, file)
+    except:
+        return False
+
     return True
 
 def service_save_progress(progress):
     secrets_found = service_get_progress()
     secrets_found.append(progress["secret"])
-    with open(".data/progress.json", "w") as file:
-        json.dump(secrets_found, file)
-    
+    try:
+        with open(".data/progress.json", "w") as file:
+            json.dump(secrets_found, file)
+    except:
+        return False
+
     return True
 
 def service_get_level():
@@ -76,7 +86,7 @@ def service_get_level():
         else:
             roomObj["item"] = None
         
-        if isEnemyInRoom:
+        if isEnemyInRoom or preset[i] == 3:
             roomObj["enemy"] = enemy
         else:
             roomObj["enemy"] = None
@@ -108,10 +118,13 @@ def service_get_secrets():
 
 def service_delete_progress():
     empty = []
-    with open(".data/items.json", "w") as file:
-        json.dump(empty, file)
-    with open(".data/progress.json", "w") as file:
-        json.dump(empty, file)
+    try:
+        with open(".data/items.json", "w") as file:
+            json.dump(empty, file)
+        with open(".data/progress.json", "w") as file:
+            json.dump(empty, file)
+    except:
+        return False
 
     return True
 

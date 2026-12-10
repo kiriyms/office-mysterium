@@ -20,14 +20,22 @@ def post_save_item(data):
     print("saving item...")
     success = { "success": service_save_item(data), "data": data }
     json_response = json.dumps(success)
-    http_response = Response(response=json_response, status=200, mimetype="application/json")
+    statusCode = 200
+    if not success["success"]:
+        status = 507
+        
+    http_response = Response(response=json_response, status=statusCode, mimetype="application/json")
     return http_response
 
 def post_save_progress(data):
     print("saving progress...")
     success = { "success": service_save_progress(data), "data": data }
     json_response = json.dumps(success)
-    http_response = Response(response=json_response, status=200, mimetype="application/json")
+    statusCode = 200
+    if not success["success"]:
+        status = 507
+
+    http_response = Response(response=json_response, status=statusCode, mimetype="application/json")
     return http_response
 
 def get_level():
@@ -48,5 +56,9 @@ def delete_progress():
     print("deleting progress...")
     success = { "success": service_delete_progress() }
     json_response = json.dumps(success)
-    http_response = Response(response=json_response, status=200, mimetype="application/json")
+    statusCode = 200
+    if not success["success"]:
+        status = 507
+
+    http_response = Response(response=json_response, status=statusCode, mimetype="application/json")
     return http_response
