@@ -1,10 +1,11 @@
 import random
-from entities.item import Item
+from pathlib import Path
 import json
 
 def service_get_items():
     player_items = []
     try:
+        Path(".data").mkdir(parents=True, exist_ok=True)
         with open(".data/items.json", "r") as file:
             data = json.load(file)
             player_items = data
@@ -18,6 +19,7 @@ def service_get_items():
 def service_get_progress():
     secrets_found = []
     try:
+        Path(".data").mkdir(parents=True, exist_ok=True)
         with open(".data/progress.json", "r") as file:
             data = json.load(file)
             secrets_found = data
@@ -32,6 +34,7 @@ def service_save_item(item):
     items = service_get_items()
     items.append(item)
     try:
+        Path(".data").mkdir(parents=True, exist_ok=True)
         with open(".data/items.json", "w") as file:
             json.dump(items, file)
     except:
@@ -43,6 +46,7 @@ def service_save_progress(progress):
     secrets_found = service_get_progress()
     secrets_found.append(progress["secret"])
     try:
+        Path(".data").mkdir(parents=True, exist_ok=True)
         with open(".data/progress.json", "w") as file:
             json.dump(secrets_found, file)
     except:
@@ -52,8 +56,6 @@ def service_save_progress(progress):
 
 def service_get_level():
     preset = presets[random.randint(0, len(presets)-1)]
-    isEnemyInRoom = random.randint(1, 100) <= enemyChance
-    isItemInRoom = random.randint(1, 100) <= itemChance
     
     secretRoomIndex = -1
     while secretRoomIndex < 0:
@@ -72,8 +74,12 @@ def service_get_level():
     room = None
     item = None
     enemy = None
+    isEnemyInRoom = False
+    isItemInRoom = False
 
     for i in range(0, len(preset)):
+        isEnemyInRoom = random.randint(1, 100) <= enemyChance
+        isItemInRoom = random.randint(1, 100) <= itemChance
         roomObj = {}
         room = roomPresets[random.randint(0, len(roomPresets)-1)]
         item = itemPresets[random.randint(0, len(itemPresets)-1)]
@@ -119,6 +125,7 @@ def service_get_secrets():
 def service_delete_progress():
     empty = []
     try:
+        Path(".data").mkdir(parents=True, exist_ok=True)
         with open(".data/items.json", "w") as file:
             json.dump(empty, file)
         with open(".data/progress.json", "w") as file:

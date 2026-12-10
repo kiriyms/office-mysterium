@@ -3,8 +3,8 @@ const START_HEALTH = 100;
 const START_DAMAGE = 3;
 const SECRETS_NEEDED = 4;
 const PAGES = ["menu-page", "map-page", "items-page", "secret-page", "battle.html"];
-const NORMAL_ENDING = "You made it out of the office, but its secrets are still hidden.";
-const TRUE_ENDING = "You remembered everything. The mystery of the office is solved.";
+const NORMAL_ENDING = "You see a door at the end of the room. It's an emergency exit! Reaching out to it with your hand, you feel it pulling you towards it. You open the door and a bright light almost blinds you. Everything starts to go hazy. Unable to escape the feeling that you haven't yet uncovered this Office's secrets, you regain you consiousness and see very familiar surroundings, yet... again...";
+const TRUE_ENDING = "You see a door at the end of the room. It's an emergency exit! Reaching out to it with your hand, you feel it pulling you towards it. Having achieved a deeper understanding about the Office, you understand that this place exists within your mind. You are finally truly waking up. You hear a distant buzzing sound. It slowly grows louder. You open your eyes, and see that it's 6:17 - time to wake up and prepare for work! Laying in bed for just a few minutes longer, you think to yourself: Was this dream truly worse than the reality you must wake up to?";
 
 const playButton = document.getElementById("play-btn");
 const itemsButton = document.getElementById("items-btn");
@@ -385,7 +385,7 @@ function finishBattle(room, battleId) {
         }
 
         resultTitle.textContent = "Defeat";
-        resultText.textContent = `The ${enemy.name} defeated you. Game over!`;
+        resultText.textContent = `After a difficult fight, you are unable to defeat ${enemy.name}. You collapse to the ground, and the image of the room starts going hazy. An undefined amount of time later, you regain your consciousness: and see very familiar surroundings, yet... again...`;
 
         run = null;
         continueButton.onclick = () => showPage("menu-page");
