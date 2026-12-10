@@ -218,6 +218,17 @@ h2 {
     min-height: 100vh;
 }
 
+#secret-text {
+    clip-path: inset(0 100% 0 0);
+    animation: typing 3s steps(60, end) forwards;
+}
+
+@keyframes typing {
+    to {
+        clip-path: inset(0);
+    }
+}
+
 #secret-page::before {
     content: "";
     position: absolute;
