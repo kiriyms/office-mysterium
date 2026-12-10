@@ -290,7 +290,6 @@ h2 {
 #items-section {
     display: flex;
     flex-direction: column;
-    text-align: center;
     align-items: center;
     margin: 1rem;
 }
