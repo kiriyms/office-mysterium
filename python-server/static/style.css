@@ -41,7 +41,7 @@ header {
     height: 5rem;
     border: 0.15rem solid white;
     width: 10rem;
-    font-size: xx-large;
+    font-size: 1.5rem;
     border-radius: 0.75em;
     font-family: cursive;
     /*background-color: white;
@@ -70,7 +70,7 @@ header {
 
 .empty {
     border: 1px solid white;
-    background-image: url(https://media.tenor.com/jeYb8iK3YfsAAAAi/skull-skullgif.gif);
+    background-image: url(/static/assets/duck.gif);
     border-radius: 1rem;
     background-position: center;
     background-position-y: -100px;
@@ -114,7 +114,7 @@ header {
     height: 5rem;
     border: 0.15rem solid rgb(255, 153, 0);
     width: 10rem;
-    font-size: xx-large;
+    font-size: 1.5rem;
     border-radius: 0.75em;
     font-family: cursive;
 }
@@ -123,7 +123,7 @@ header {
     height: 5rem;
     border: 0.15rem solid rgb(255, 153, 0);
     width: 10rem;
-    font-size: xx-large;
+    font-size: 1.5rem;
     border-radius: 0.75em;
     font-family: cursive;
 }
@@ -168,9 +168,11 @@ header {
     height: 100%;
     object-fit: contain;
 }
+
 h1 {
     margin: auto;
 }
+
 h2 {
 	text-align: center;
 	font-family: cursive;
@@ -203,14 +205,27 @@ h2 {
 	width: 30vw;
 	height: auto;
 	margin-bottom: 3vh;
-	border: 3px solid;
+	/*border: 3px solid;*/
 	border-radius: 1rem;
 }
 
 #secret-page {
     /*background-image: url(/static/assets/Shrek_Profile.webp);*/
-    background-image: url(https://media.tenor.com/jeYb8iK3YfsAAAAi/skull-skullgif.gif);
+    background-color: rgb(43, 0, 63);
     border-radius: 1rem;
+    position: relative;
+    isolation: isolate;
+    min-height: 100vh;
+}
+
+#secret-page::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: url(/static/assets/duck.gif);
+    opacity: 0.1;
+    pointer-events: none;
 }
 
 #battle-result {
@@ -221,5 +236,16 @@ h2 {
 
 #secret-text, #secret-header {
     background-color: rgb(43, 0, 63);
+    border-radius: 1rem;
+}
+
+#menu-image {
+    display: block;
+    margin: auto;
+    border-radius: 8px;
+    width: 30vw;
+    height: auto;
+    margin-bottom: 3vh;
+    /*border: 3px solid;*/
     border-radius: 1rem;
 }
