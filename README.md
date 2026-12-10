@@ -70,8 +70,10 @@ However, you can also run the app locally, following these steps:
 > It is crucial to run the `app.py` file FROM the `python-server` directory. Otherwise, the save files will not work properly.
 
 4. Run the main file `app.py`
+
    4.1 Windows: `python.exe .\app.py`.
    4.2 Unix: `python app.py`.
+
 5. Go to `127.0.0.1:3000` in your browser.
 
 ## 6. Division of work
