@@ -21,8 +21,8 @@ Welcome to _OFFICE MYSTERIUM_: a roguelike web game with an enigmatic story.
 Enter the strange world of Office Mysterium and follow the story of Bob Vapid, a regular individual who finds himself in familiar, but unusually malformed circumstances. Uncover the mystery of Bob’s past, the nature of the Office; and most importantly, find a way to escape this dreaded place.
 
 > [!IMPORTANT]
-> **Sustainable Development Goal:** On his adventure Bob discovers that the Office is in ruins: tons of unrecycled paper, junk, broken plastic office machinery. It is up to Bob to solve the mystery of this place and make is sustainable again.
-> Adheres to Sustainable Development Goal #12.
+> **Sustainable Development Goal:** On his adventure Bob discovers that the Office is in ruins: tons of unrecycled paper, junk, broken plastic office machinery. When the office was in order, paper and cardboard garbage was properly sorted and sent off to recycling. It is up to Bob to solve the mystery of this place and make is sustainable again.
+> Adheres to Sustainable Development Goal #12: "Ensure sustainable consumption and production patterns".
 
 ## 2. Main features and functionality
 
