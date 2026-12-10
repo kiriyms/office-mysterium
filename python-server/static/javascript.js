@@ -1,3 +1,4 @@
+
 const START_HEALTH = 100;
 const START_DAMAGE = 3;
 const SECRETS_NEEDED = 4;
@@ -45,6 +46,11 @@ deleteButton.textContent = "Delete progress";
 itemsFooter.append(deleteButton);
 
 let run = null;
+let battleSequence = 0;
+
+function isBossRoom(room) {
+    return room.isBoss === true || room.isBoss === 1 || room.isBoss === "true";
+}
 
 async function request(path, method = "GET", data = null) {
     const options = { method: method };
@@ -87,9 +93,14 @@ function deleteProgress() {
     return request("/delete", "DELETE");
 }
 
+function setVisible(element, visible) {
+    element.hidden = !visible;
+    element.style.display = visible ? "" : "none";
+}
+
 function showPage(id) {
     for (const page of PAGES) {
-        document.getElementById(page).hidden = page !== id;
+        setVisible(document.getElementById(page), page === id);
     }
 }
 
@@ -181,6 +192,7 @@ async function startRun() {
         const rooms = await getLevel();
         const found = await getProgress();
         const start = rooms.findIndex((room) => room !== null && room.isStart);
+        battleSequence++;
         rooms[start].visited = true;
         rooms[start].enemy = null;
         run = {
@@ -218,7 +230,7 @@ function showMap() {
         if (i === run.position) {
             tile.classList.add("current");
         }
-        if (room.isBoss) {
+        if (isBossRoom(room)) {
             tile.classList.add("boss");
         }
         tile.disabled = !isNeighbour(run.position, i);
@@ -254,17 +266,18 @@ function drawRoomConnections(tiles) {
             line.setAttribute("y2", second.top + second.height / 2 - mapRect.top);
             line.setAttribute("stroke", "orange");
             line.setAttribute("stroke-width", "6");
-            svg.append(line)
+            svg.append(line);
         }
     }
     mapBox.prepend(svg);
 }
+
 function roomLabel(index) {
     const room = run.rooms[index];
     if (index === run.position) {
         return "You";
     }
-    if (room.isBoss) {
+    if (isBossRoom(room)) {
         return "Boss";
     }
     if (room.visited) {
@@ -310,59 +323,89 @@ async function enterRoom(index) {
 
 function showBattle(room, item) {
     const enemy = room.enemy;
+    const battleId = ++battleSequence;
+
+    setVisible(battleResult, false);
+    resultTitle.textContent = "";
+    resultText.textContent = "";
+    continueButton.onclick = null;
+
     showPage("battle.html");
     battleTitle.textContent = `${enemy.name} attacks!`;
-    if (room.isBoss) {
-        battleType.textContent = "Boss fight";
-    } else {
-        battleType.textContent = "Enemy";
-    }
+    battleType.textContent = isBossRoom(room) ? "Boss fight" : "Enemy";
+
     playerName.textContent = "You";
     enemyName.textContent = enemy.name;
     playerHpText.textContent = `HP ${run.health} | DMG ${run.damage}`;
     enemyHpText.textContent = `HP ${enemy.health} | DMG ${enemy.damage}`;
     playerHpFill.style.width = "100%";
     enemyHpFill.style.width = "100%";
-    battleResult.hidden = true;
+
     battleLog.innerHTML = "";
+
     if (item) {
         addElement(battleLog, "p", `You picked up ${item.name} (+${item.damage} damage, +${item.health} health).`);
     }
+
     addElement(battleLog, "p", enemy.description);
-    setTimeout(() => finishBattle(room), 1000);
+
     enemyImage.src = enemy.img;
     enemyImage.alt = enemy.name;
+
+    setTimeout(() => finishBattle(room, battleId), 1000);
 }
 
-function finishBattle(room) {
+function finishBattle(room, battleId) {
+    if (battleId !== battleSequence || !isCurrentRoom(room)) {
+        return;
+    }
+
+    battleSequence++;
+
     const enemy = room.enemy;
-    battleResult.hidden = false;
+
     if (run.damage > enemy.health && run.health > enemy.damage) {
         enemyHpFill.style.width = "0%";
         addElement(battleLog, "p", `Your ${run.damage} damage beats its ${enemy.health} health, and you survive its ${enemy.damage} damage.`);
+
         resultTitle.textContent = "Victory!";
         resultText.textContent = `You defeated the ${enemy.name}.`;
+
         room.enemy = null;
         continueButton.onclick = () => afterRoom(room);
     } else {
         playerHpFill.style.width = "0%";
+
         if (run.damage <= enemy.health) {
             addElement(battleLog, "p", `Your ${run.damage} damage is not enough against its ${enemy.health} health.`);
         }
+
         if (run.health <= enemy.damage) {
             addElement(battleLog, "p", `Its ${enemy.damage} damage is too much for your ${run.health} health.`);
         }
+
         resultTitle.textContent = "Defeat";
         resultText.textContent = `The ${enemy.name} defeated you. Game over!`;
+
         run = null;
         continueButton.onclick = () => showPage("menu-page");
     }
+
+    setVisible(battleResult, true);
+}
+
+function isCurrentRoom(room) {
+    return run !== null && run.rooms[run.position] === room;
 }
 
 function afterRoom(room) {
+    if (!isCurrentRoom(room)) {
+        return;
+    }
+
     if (room.secret) {
         showSecret(room);
-    } else if (room.isBoss) {
+    } else if (isBossRoom(room)) {
         finishGame();
     } else {
         showMap();
@@ -377,15 +420,19 @@ async function showSecret(room) {
     clearAnswers();
     secretTitle.textContent = "You found a secret!";
     secretText.textContent = `${secret.description} You need to remember this one. (Secrets: ${run.secrets.length} / ${SECRETS_NEEDED})`;
-    backToMapButton.hidden = true;
+    setVisible(backToMapButton, false);
     try {
         await saveSecret(secret.index);
     } catch {
         secretText.textContent += " (Could not save the secret.)";
     }
-    backToMapButton.textContent = "Back to map";
-    backToMapButton.hidden = false;
-    backToMapButton.onclick = showMap;
+    if (isBossRoom(room)) {
+        backToMapButton.textContent = "Continue";
+    } else {
+        backToMapButton.textContent = "Back to map";
+    }
+    backToMapButton.onclick = () => afterRoom(room);
+    setVisible(backToMapButton, true);
 }
 
 async function finishGame() {
@@ -417,7 +464,7 @@ function askQuestion(secrets, number, score) {
     clearAnswers();
     secretTitle.textContent = `Question ${number + 1} / ${secrets.length}`;
     secretText.textContent = `What do you remember about the ${secret.name}?`;
-    backToMapButton.hidden = true;
+    setVisible(backToMapButton, false);
 
     const answers = [secret.answer1, secret.answer2];
     for (let i = 0; i < answers.length; i++) {
@@ -439,7 +486,7 @@ function showEnding(title, text) {
     secretTitle.textContent = title;
     secretText.textContent = text;
     backToMapButton.textContent = "Back to menu";
-    backToMapButton.hidden = false;
+    setVisible(backToMapButton, true);
     backToMapButton.onclick = () => showPage("menu-page");
 }
 
